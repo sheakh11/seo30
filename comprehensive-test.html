@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toolizy - System Test Page</title>
+    <meta name="description" content="Testing page for Toolizy system functionality">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/globals.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    
+    <!-- JavaScript Libraries -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- Main Scripts -->
+    <script src="js/i18n.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/advanced-interfaces.js"></script>
+    <script src="js/tools.js"></script>
+    <script src="js/main.js"></script>
+    
+    <!-- Test Script -->
+    <script src="test-system.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            margin: 0;
+        }
+        
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .test-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .test-header h1 {
+            color: #1f2937;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .test-header p {
+            color: #6b7280;
+            font-size: 1.1rem;
+        }
+        
+        .test-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .test-section {
+            background: #f9fafb;
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .test-section h3 {
+            color: #374151;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .btn {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .btn:hover {
+            background: #4338ca;
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: #6b7280;
+        }
+        
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+        
+        .btn-danger {
+            background: #dc2626;
+        }
+        
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+        
+        .console-output {
+            background: #1f2937;
+            color: #10b981;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            margin-top: 20px;
+        }
+        
+        .test-results {
+            background: #f0f9ff;
+            border: 1px solid #0ea5e9;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .test-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0f2fe;
+        }
+        
+        .test-item:last-child {
+            border-bottom: none;
+        }
+        
+        .status-pass { color: #059669; font-weight: 600; }
+        .status-fail { color: #dc2626; font-weight: 600; }
+        .status-error { color: #d97706; font-weight: 600; }
+        
+        .modal-preview {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            min-height: 200px;
+        }
+        
+        @media (max-width: 768px) {
+            .test-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .test-container {
+                padding: 20px;
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-header">
+            <h1>🧪 Toolizy System Test</h1>
+            <p>Test the functionality of the advanced tool interfaces</p>
+        </div>
+        
+        <div class="test-grid">
+            <div class="test-section">
+                <h3>🔧 System Tests</h3>
+                <button class="btn" onclick="window.ToolizyTests.runSystemTest()">Run Full Test</button>
+                <button class="btn btn-secondary" onclick="testOpenTool('image-compressor')">Test Image Compressor</button>
+                <button class="btn btn-secondary" onclick="testOpenTool('keyword-researcher')">Test Keyword Researcher</button>
+                <button class="btn btn-secondary" onclick="testOpenTool('json-formatter')">Test JSON Formatter</button>
+                <button class="btn btn-danger" onclick="window.ToolizyTests.testCloseModals()">Close All Modals</button>
+            </div>
+            
+            <div class="test-section">
+                <h3>🎨 Interface Tests</h3>
+                <button class="btn" onclick="testToolInterface('image-compressor')">Image Tools</button>
+                <button class="btn" onclick="testToolInterface('keyword-researcher')">SEO Tools</button>
+                <button class="btn" onclick="testToolInterface('json-formatter')">Developer Tools</button>
+                <button class="btn" onclick="testToolInterface('qr-generator')">Creative Tools</button>
+                <button class="btn" onclick="testToolInterface('pdf-converter')">PDF Tools</button>
+            </div>
+        </div>
+        
+        <div id="test-results" class="test-results" style="display: none;">
+            <h3>📊 Test Results</h3>
+            <div id="results-content"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>📋 Console Output</h3>
+            <div id="console-output" class="console-output">
+                <div>🚀 Starting Toolizy System Tests...</div>
+                <div>⏳ Loading components...</div>
+            </div>
+            <button class="btn btn-secondary" onclick="clearConsole()">Clear Console</button>
+        </div>
+        
+        <div class="test-section">
+            <h3>🔍 Live Modal Preview</h3>
+            <p>When you open a tool, its interface will appear here:</p>
+            <div id="modal-preview" class="modal-preview">
+                <em>No modal open. Click a test button above to see the tool interface.</em>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Enhanced console capture
+        const consoleOutput = document.getElementById('console-output');
+        
+        function addToConsole(message, type = 'log') {
+            const div = document.createElement('div');
+            div.textContent = `${new Date().toLocaleTimeString()} - ${message}`;
+            
+            if (type === 'error') {
+                div.style.color = '#ef4444';
+            } else if (type === 'warn') {
+                div.style.color = '#f59e0b';
+            } else {
+                div.style.color = '#10b981';
+            }
+            
+            consoleOutput.appendChild(div);
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+        
+        function clearConsole() {
+            consoleOutput.innerHTML = '<div>🚀 Console cleared. Ready for new tests...</div>';
+        }
+        
+        // Override console methods
+        const originalLog = console.log;
+        const originalError = console.error;
+        const originalWarn = console.warn;
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addToConsole(args.join(' '), 'log');
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addToConsole('ERROR: ' + args.join(' '), 'error');
+        };
+        
+        console.warn = function(...args) {
+            originalWarn.apply(console, args);
+            addToConsole('WARNING: ' + args.join(' '), 'warn');
+        };
+        
+        // Test functions
+        function testOpenTool(toolId) {
+            console.log(`🔧 Testing tool: ${toolId}`);
+            
+            if (window.openTool) {
+                window.openTool(toolId);
+                
+                setTimeout(() => {
+                    const modals = document.querySelectorAll('.advanced-modal');
+                    if (modals.length > 0) {
+                        const modal = modals[0];
+                        const modalPreview = document.getElementById('modal-preview');
+                        modalPreview.innerHTML = modal.outerHTML.substring(0, 500) + '...';
+                        
+                        console.log('✅ Tool interface opened successfully!');
+                    } else {
+                        console.log('❌ No modal found after opening tool');
+                    }
+                }, 500);
+            } else {
+                console.error('❌ openTool function not available');
+            }
+        }
+        
+        function testToolInterface(toolId) {
+            console.log(`🎨 Testing interface for: ${toolId}`);
+            testOpenTool(toolId);
+        }
+        
+        // Monitor for modals
+        function monitorModals() {
+            const observer = new MutationObserver((mutations) => {
+                mutations.forEach((mutation) => {
+                    if (mutation.type === 'childList') {
+                        const modals = document.querySelectorAll('.advanced-modal');
+                        if (modals.length > 0) {
+                            const modalPreview = document.getElementById('modal-preview');
+                            modalPreview.innerHTML = '<div style="color: #059669; font-weight: bold;">✅ Modal detected! Check the actual page for the full interface.</div>';
+                        }
+                    }
+                });
+            });
+            
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+        }
+        
+        // Initialize monitoring
+        monitorModals();
+        
+        // Auto-run test on load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                console.log('🔄 Running initial system check...');
+                if (window.ToolizyTests) {
+                    window.ToolizyTests.runSystemTest();
+                } else {
+                    console.log('⚠️ Test system not loaded yet');
+                }
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

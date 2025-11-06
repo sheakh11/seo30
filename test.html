@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toolizy Test</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 20px; 
+            background: #f5f5f5;
+        }
+        .test-button {
+            background: #4F46E5;
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 16px;
+        }
+        .test-button:hover {
+            background: #4338CA;
+        }
+        .status {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .success { background: #d1fae5; color: #065f46; }
+        .error { background: #fee2e2; color: #991b1b; }
+        .info { background: #dbeafe; color: #1e40af; }
+    </style>
+    
+    <!-- Required scripts -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/advanced-interfaces.js"></script>
+    <script src="js/tools.js"></script>
+    <script src="js/main.js"></script>
+</head>
+<body>
+    <h1>Toolizy System Test</h1>
+    
+    <div class="status info">
+        <h3>Testing System Components...</h3>
+        <div id="test-results"></div>
+    </div>
+    
+    <button class="test-button" onclick="testOpenTool('image-compressor')">Test Image Compressor</button>
+    <button class="test-button" onclick="testOpenTool('keyword-researcher')">Test Keyword Researcher</button>
+    <button class="test-button" onclick="testOpenTool('json-formatter')">Test JSON Formatter</button>
+    <button class="test-button" onclick="closeAllModals()">Close All Modals</button>
+    
+    <div id="console-output" style="background: #1f2937; color: #10b981; padding: 15px; margin-top: 20px; border-radius: 8px; font-family: monospace; max-height: 300px; overflow-y: auto;">
+        <div><strong>Console Output:</strong></div>
+        <div id="console-log"></div>
+    </div>
+    
+    <script>
+        // Capture console output
+        const originalLog = console.log;
+        const originalError = console.error;
+        const consoleLog = document.getElementById('console-log');
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            const div = document.createElement('div');
+            div.textContent = args.map(arg => JSON.stringify(arg)).join(' ');
+            consoleLog.appendChild(div);
+            consoleLog.scrollTop = consoleLog.scrollHeight;
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            const div = document.createElement('div');
+            div.textContent = 'ERROR: ' + args.map(arg => JSON.stringify(arg)).join(' ');
+            div.style.color = '#ef4444';
+            consoleLog.appendChild(div);
+            consoleLog.scrollTop = consoleLog.scrollHeight;
+        };
+        
+        // Test functions
+        function testOpenTool(toolId) {
+            console.log('Testing openTool with:', toolId);
+            
+            const testResults = document.getElementById('test-results');
+            testResults.innerHTML = '<div class="info">Testing ' + toolId + '...</div>';
+            
+            try {
+                if (typeof window.openTool === 'function') {
+                    console.log('✓ window.openTool function exists');
+                    testResults.innerHTML += '<div class="success">✓ window.openTool function exists</div>';
+                } else {
+                    console.error('✗ window.openTool function missing');
+                    testResults.innerHTML += '<div class="error">✗ window.openTool function missing</div>';
+                    return;
+                }
+                
+                if (window.interfaceManager) {
+                    console.log('✓ window.interfaceManager exists');
+                    testResults.innerHTML += '<div class="success">✓ window.interfaceManager exists</div>';
+                } else {
+                    console.error('✗ window.interfaceManager missing');
+                    testResults.innerHTML += '<div class="error">✗ window.interfaceManager missing</div>';
+                    return;
+                }
+                
+                // Test opening tool
+                window.openTool(toolId);
+                console.log('✓ Tool opening attempted');
+                testResults.innerHTML += '<div class="success">✓ Tool opening attempted</div>';
+                
+                setTimeout(() => {
+                    const modals = document.querySelectorAll('.advanced-modal');
+                    if (modals.length > 0) {
+                        console.log('✓ Modal created successfully');
+                        testResults.innerHTML += '<div class="success">✓ Modal created successfully</div>';
+                    } else {
+                        console.error('✗ No modal found');
+                        testResults.innerHTML += '<div class="error">✗ No modal found</div>';
+                    }
+                }, 1000);
+                
+            } catch (error) {
+                console.error('Test failed:', error);
+                testResults.innerHTML += '<div class="error">✗ Test failed: ' + error.message + '</div>';
+            }
+        }
+        
+        // Auto-run basic tests
+        window.addEventListener('load', () => {
+            console.log('Page loaded, running initial tests...');
+            
+            setTimeout(() => {
+                const testResults = document.getElementById('test-results');
+                testResults.innerHTML = '<h4>System Status:</h4>';
+                
+                // Check if interfaceManager is loaded
+                if (window.interfaceManager) {
+                    testResults.innerHTML += '<div class="success">✓ Advanced Interface Manager loaded</div>';
+                } else {
+                    testResults.innerHTML += '<div class="error">✗ Advanced Interface Manager not loaded</div>';
+                }
+                
+                // Check if main.js functions are available
+                if (typeof window.openTool === 'function') {
+                    testResults.innerHTML += '<div class="success">✓ openTool function available</div>';
+                } else {
+                    testResults.innerHTML += '<div class="error">✗ openTool function not available</div>';
+                }
+                
+                if (typeof window.closeAllModals === 'function') {
+                    testResults.innerHTML += '<div class="success">✓ closeAllModals function available</div>';
+                } else {
+                    testResults.innerHTML += '<div class="error">✗ closeAllModals function not available</div>';
+                }
+                
+                console.log('Initial tests completed');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

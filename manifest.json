@@ -1,0 +1,70 @@
+{
+  "name": "Toolizy - All-in-One File Tools Platform",
+  "short_name": "Toolizy",
+  "description": "The fastest and most beautiful online file conversion tool. Convert images, documents, PDFs, and more. No installation required.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F4F5",
+  "theme_color": "#4F46E5",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "categories": ["productivity", "utilities", "developer"],
+  "lang": "en-US",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/logo.svg",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Image Tools",
+      "short_name": "Images",
+      "description": "Convert and edit images",
+      "url": "/#tools",
+      "icons": [
+        {
+          "src": "assets/logo.svg",
+          "sizes": "64x64"
+        }
+      ]
+    },
+    {
+      "name": "PDF Tools",
+      "short_name": "PDF",
+      "description": "Work with PDF files",
+      "url": "/#tools",
+      "icons": [
+        {
+          "src": "assets/logo.svg",
+          "sizes": "64x64"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/screenshot-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide"
+    },
+    {
+      "src": "assets/screenshot-narrow.png", 
+      "sizes": "750x1334",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

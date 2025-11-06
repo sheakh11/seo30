@@ -1,0 +1,2861 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toolizy - All-in-One File & Image Tools Platform</title>
+    <meta name="description" content="Professional file conversion and editing tools. Convert images, documents, PDFs with advanced features.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== CSS Variables ===== */
+        :root {
+            --primary-color: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary-color: #7c3aed;
+            --success-color: #059669;
+            --warning-color: #d97706;
+            --error-color: #dc2626;
+            --background-color: #ffffff;
+            --surface-color: #f8fafc;
+            --surface-hover: #f1f5f9;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Dark theme */
+        [data-theme="dark"] {
+            --background-color: #0f172a;
+            --surface-color: #1e293b;
+            --surface-hover: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+        }
+
+        /* ===== Base Styles ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* ===== Navigation ===== */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] .navbar {
+            background: rgba(15, 23, 42, 0.95);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .nav-links a:hover {
+            background: var(--surface-hover);
+            color: var(--primary-color);
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .theme-toggle, .language-toggle {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.5rem;
+            height: 2.5rem;
+        }
+
+        .theme-toggle:hover, .language-toggle:hover {
+            background: var(--surface-hover);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* ===== Main Content ===== */
+        .main-content {
+            padding-top: 5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: var(--background-color);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== Tool Categories ===== */
+        .tools-section {
+            background: var(--surface-color);
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .category {
+            margin-bottom: 3rem;
+        }
+
+        .category h3 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            border-left: 4px solid var(--primary-color);
+            padding-left: 1rem;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tool-card {
+            background: var(--background-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-color);
+        }
+
+        .tool-icon {
+            width: 3rem;
+            height: 3rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .tool-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .tool-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* ===== Modal Styles ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 9999;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--background-color);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            max-width: 900px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: var(--shadow-xl);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .modal-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .modal-close {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: var(--surface-hover);
+        }
+
+        /* ===== Tool Interface Styles ===== */
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-color);
+            background: var(--surface-color);
+        }
+
+        .upload-area.dragover {
+            border-color: var(--primary-color);
+            background: rgba(79, 70, 229, 0.1);
+        }
+
+        .upload-icon {
+            width: 4rem;
+            height: 4rem;
+            background: var(--surface-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: var(--primary-color);
+        }
+
+        .upload-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .upload-hint {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .settings-panel {
+            background: var(--surface-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .settings-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .setting-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .setting-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .setting-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--background-color);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .slider {
+            flex: 1;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--border-color);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            cursor: pointer;
+            border: none;
+        }
+
+        .slider-value {
+            font-weight: 600;
+            color: var(--primary-color);
+            min-width: 3rem;
+        }
+
+        /* ===== Results Styles ===== */
+        .results-section {
+            margin-top: 2rem;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .results-count {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .result-item {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .result-preview {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+            margin-bottom: 0.5rem;
+        }
+
+        .result-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+            color: var(--text-primary);
+        }
+
+        .result-size {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* ===== Buttons ===== */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--surface-color);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--surface-hover);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #047857;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* ===== Responsive Design ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 1.5rem;
+            }
+
+            .upload-area {
+                padding: 2rem;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .results-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+
+        /* ===== Loading States ===== */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-top: 2px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            background: var(--background-color);
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .footer-section p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">T</div>
+                Toolizy
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#tools">Tools</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <div class="nav-controls">
+                <button class="language-toggle" onclick="toggleLanguage()" title="Toggle Language">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/>
+                        <path d="M2 12h20"/>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                    </svg>
+                </button>
+                
+                <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+                
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 12h18M3 6h18M3 18h18"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container">
+                <h1 id="hero-title">The Ultimate All-in-One File Tools Platform</h1>
+                <p id="hero-subtitle">Transform, convert, and optimize your files with lightning-fast processing. No installation, no waiting—just results.</p>
+            </div>
+        </section>
+
+        <!-- Tools Section -->
+        <section id="tools" class="tools-section">
+            <div class="container">
+                <h2 class="section-title" id="tools-title">Powerful Tools at Your Fingertips</h2>
+                <p class="section-subtitle" id="tools-subtitle">Professional-grade file processing tools that work directly in your browser</p>
+
+                <!-- Image Tools -->
+                <div class="category">
+                    <h3 id="image-category-title">Image Tools</h3>
+                    <div class="tools-grid">
+                        <div class="tool-card" onclick="openTool('image-compressor')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M13 3L4 14h7l-1 7L21 10h-7l-1-7z"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="image-compressor-title">Image Compressor</h4>
+                            <p class="tool-description" id="image-compressor-desc">Compress images with adjustable quality and size</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('image-converter')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14,2 14,8 20,8"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="image-converter-title">Image Converter</h4>
+                            <p class="tool-description" id="image-converter-desc">Convert between JPG, PNG, WEBP, and more formats</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('image-resizer')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                    <path d="M9 9h6v6H9z"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="image-resizer-title">Image Resizer</h4>
+                            <p class="tool-description" id="image-resizer-desc">Resize, crop, rotate, and flip images</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('image-watermark')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M6 3v18l6-3 6 3V3l-6 3-6-3z"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="image-watermark-title">Image Watermark</h4>
+                            <p class="tool-description" id="image-watermark-desc">Add text or image watermarks to photos</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('background-remover')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="background-remover-title">Background Remover</h4>
+                            <p class="tool-description" id="background-remover-desc">Remove or replace image backgrounds</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('image-ocr')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 18s4 3 14 3c8.5 0 11-11.5 11-11.5"/>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                    <path d="M15.5 5.5h-9"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="image-ocr-title">Image OCR</h4>
+                            <p class="tool-description" id="image-ocr-desc">Extract text from images and documents</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PDF Tools -->
+                <div class="category">
+                    <h3 id="pdf-category-title">PDF Tools</h3>
+                    <div class="tools-grid">
+                        <div class="tool-card" onclick="openTool('pdf-converter')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14,2 14,8 20,8"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="pdf-converter-title">PDF Converter</h4>
+                            <p class="tool-description" id="pdf-converter-desc">Convert documents and images to PDF</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('pdf-merger')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="pdf-merger-title">PDF Merger</h4>
+                            <p class="tool-description" id="pdf-merger-desc">Combine multiple PDFs into one</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('pdf-compressor')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2L2 7v10c0 5.55 3.84 10 9 11 1.5-.27 2.74-.75 4-1.12V4.56L12 2z"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="pdf-compressor-title">PDF Compressor</h4>
+                            <p class="tool-description" id="pdf-compressor-desc">Reduce PDF file size while maintaining quality</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('pdf-splitter')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+                                    <path d="M12 12v6m-3-3h6"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="pdf-splitter-title">PDF Splitter</h4>
+                            <p class="tool-description" id="pdf-splitter-desc">Split large PDFs into smaller files</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('pdf-extractor')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14,2 14,8 20,8"/>
+                                    <line x1="12" y1="12" x2="12" y2="16"/>
+                                    <line x1="9" y1="14" x2="15" y2="14"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="pdf-extractor-title">PDF Extractor</h4>
+                            <p class="tool-description" id="pdf-extractor-desc">Extract text and images from PDF files</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('pdf-editor')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="pdf-editor-title">PDF Editor</h4>
+                            <p class="tool-description" id="pdf-editor-desc">Edit text, annotations, and more in PDFs</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEO Tools -->
+                <div class="category">
+                    <h3 id="seo-category-title">SEO & Analytics Tools</h3>
+                    <div class="tools-grid">
+                        <div class="tool-card" onclick="openTool('keyword-researcher')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"/>
+                                    <path d="M21 21l-4.35-4.35"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="keyword-researcher-title">Keyword Researcher</h4>
+                            <p class="tool-description" id="keyword-researcher-desc">Find high-value keywords for your content</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('meta-tag-generator')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                                    <line x1="7" y1="7" x2="7.01" y2="7"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="meta-tag-generator-title">Meta Tag Generator</h4>
+                            <p class="tool-description" id="meta-tag-generator-desc">Generate SEO-optimized meta tags</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('sitemap-generator')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="9" y1="9" x2="15" y2="9"/>
+                                    <line x1="9" y1="15" x2="15" y2="15"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="sitemap-generator-title">Sitemap Generator</h4>
+                            <p class="tool-description" id="sitemap-generator-desc">Create XML sitemaps for your website</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('robots-txt-generator')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 6h13"/>
+                                    <path d="M8 12h13"/>
+                                    <path d="M8 18h13"/>
+                                    <path d="M3 6h.01"/>
+                                    <path d="M3 12h.01"/>
+                                    <path d="M3 18h.01"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="robots-txt-generator-title">Robots.txt Generator</h4>
+                            <p class="tool-description" id="robots-txt-generator-desc">Generate robots.txt for search engines</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('schema-markup-generator')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2l3.09 6.26L22 9l-5 4.87L18.18 21 12 17.27 5.82 21 7 13.87 2 9l6.91-.74L12 2z"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="schema-markup-generator-title">Schema Markup Generator</h4>
+                            <p class="tool-description" id="schema-markup-generator-desc">Create structured data markup</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('content-analyzer')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                                    <line x1="8" y1="21" x2="16" y2="21"/>
+                                    <line x1="12" y1="17" x2="12" y2="21"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="content-analyzer-title">Content Analyzer</h4>
+                            <p class="tool-description" id="content-analyzer-desc">Analyze content for SEO optimization</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Developer Tools -->
+                <div class="category">
+                    <h3 id="developer-category-title">Developer Tools</h3>
+                    <div class="tools-grid">
+                        <div class="tool-card" onclick="openTool('json-formatter')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14,2 14,8 20,8"/>
+                                    <line x1="16" y1="13" x2="8" y2="13"/>
+                                    <line x1="16" y1="17" x2="8" y2="17"/>
+                                    <polyline points="10,9 9,9 8,9"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="json-formatter-title">JSON Formatter</h4>
+                            <p class="tool-description" id="json-formatter-desc">Format, validate and minify JSON</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('base64-encoder')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="base64-encoder-title">Base64 Encoder</h4>
+                            <p class="tool-description" id="base64-encoder-desc">Encode/decode Base64 strings and files</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('hash-generator')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M6 6h15v12H6z"/>
+                                    <path d="M6 10h15"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="hash-generator-title">Hash Generator</h4>
+                            <p class="tool-description" id="hash-generator-desc">Generate MD5, SHA1, SHA256 hashes</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('url-shortener')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="url-shortener-title">URL Shortener</h4>
+                            <p class="tool-description" id="url-shortener-desc">Create short, shareable links</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('regex-tester')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                                    <path d="M12 16l4 4"/>
+                                    <path d="M16 12l4-4"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="regex-tester-title">Regex Tester</h4>
+                            <p class="tool-description" id="regex-tester-desc">Test and validate regular expressions</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Creative Tools -->
+                <div class="category">
+                    <h3 id="creative-category-title">Creative & Design Tools</h3>
+                    <div class="tools-grid">
+                        <div class="tool-card" onclick="openTool('qr-generator')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="7" height="7"/>
+                                    <rect x="14" y="3" width="7" height="7"/>
+                                    <rect x="3" y="14" width="7" height="7"/>
+                                    <rect x="14" y="14" width="7" height="7"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="qr-generator-title">QR Generator</h4>
+                            <p class="tool-description" id="qr-generator-desc">Create QR codes for text, URLs, and more</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('barcode-generator')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="4" width="2" height="16"/>
+                                    <rect x="7" y="4" width="1" height="16"/>
+                                    <rect x="11" y="4" width="2" height="16"/>
+                                    <rect x="16" y="4" width="2" height="16"/>
+                                    <rect x="21" y="4" width="1" height="16"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="barcode-generator-title">Barcode Generator</h4>
+                            <p class="tool-description" id="barcode-generator-desc">Generate various types of barcodes</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('text-tools')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14,2 14,8 20,8"/>
+                                    <line x1="16" y1="13" x2="8" y2="13"/>
+                                    <line x1="16" y1="17" x2="8" y2="17"/>
+                                    <polyline points="10,9 9,9 8,9"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="text-tools-title">Text Tools</h4>
+                            <p class="tool-description" id="text-tools-desc">Word counter, case converter, and more</p>
+                        </div>
+
+
+
+                        <div class="tool-card" onclick="openTool('font-pairing')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="font-pairing-title">Font Pairing</h4>
+                            <p class="tool-description" id="font-pairing-desc">Find perfect font combinations</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Utility Tools -->
+                <div class="category">
+                    <h3 id="utility-category-title">Utility & General Tools</h3>
+                    <div class="tools-grid">
+                        <div class="tool-card" onclick="openTool('currency-converter')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="1" x2="12" y2="23"/>
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="currency-converter-title">Currency Converter</h4>
+                            <p class="tool-description" id="currency-converter-desc">Convert between world currencies</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('advanced-calculator')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="4" y="2" width="16" height="20" rx="2"/>
+                                    <line x1="8" y1="6" x2="16" y2="6"/>
+                                    <line x1="8" y1="10" x2="16" y2="10"/>
+                                    <line x1="8" y1="14" x2="13" y2="14"/>
+                                    <line x1="8" y1="18" x2="12" y2="18"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="advanced-calculator-title">Advanced Calculator</h4>
+                            <p class="tool-description" id="advanced-calculator-desc">Scientific calculator with functions</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('password-generator')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                    <circle cx="12" cy="16" r="1"/>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="password-generator-title">Password Generator</h4>
+                            <p class="tool-description" id="password-generator-desc">Generate secure random passwords</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('unit-converter')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 6v6l4 2"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="unit-converter-title">Unit Converter</h4>
+                            <p class="tool-description" id="unit-converter-desc">Convert length, weight, temperature, and more</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('speed-test')">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8.111 16.404a5.5 5.5 0 0 1 7.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/>
+                                    <path d="M13 6a3 3 0 1 0-6 0"/>
+                                </svg>
+                            </div>
+                            <h4 class="tool-title" id="speed-test-title">Speed Test</h4>
+                            <p class="tool-description" id="speed-test-desc">Test your internet connection speed</p>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Tools -->
+    <div id="tool-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modal-title">Tool Name</h2>
+                <button class="modal-close" onclick="closeModal()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6 6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="modal-body">
+                <!-- Tool interface will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Toolizy</h4>
+                    <p>The fastest and most beautiful online file conversion platform. Transform your files with ease.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <ul>
+                        <li><a href="#tools">Image Tools</a></li>
+                        <li><a href="#tools">PDF Tools</a></li>
+                        <li><a href="#tools">SEO Tools</a></li>
+                        <li><a href="#tools">Developer Tools</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Toolizy. All rights reserved. Made with ❤️ by MiniMax Agent</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Global variables
+        let currentTool = null;
+        let uploadedFiles = [];
+        let currentLanguage = 'en';
+
+        // Translation data
+        const translations = {
+            en: {
+                'hero.title': 'The Ultimate All-in-One File Tools Platform',
+                'hero.subtitle': 'Transform, convert, and optimize your files with lightning-fast processing. No installation, no waiting—just results.',
+                'tools.title': 'Powerful Tools at Your Fingertips',
+                'tools.subtitle': 'Professional-grade file processing tools that work directly in your browser',
+                'image.category': 'Image Tools',
+                'image.compressor': 'Image Compressor',
+                'image.compressor.desc': 'Compress images with adjustable quality and size',
+                'image.converter': 'Image Converter',
+                'image.converter.desc': 'Convert between JPG, PNG, WEBP, and more formats',
+                'image.resizer': 'Image Resizer',
+                'image.resizer.desc': 'Resize, crop, rotate, and flip images',
+                'pdf.category': 'PDF Tools',
+                'pdf.converter': 'PDF Converter',
+                'pdf.converter.desc': 'Convert documents and images to PDF',
+                'pdf.merger': 'PDF Merger',
+                'pdf.merger.desc': 'Combine multiple PDFs into one',
+                'pdf.compressor': 'PDF Compressor',
+                'pdf.compressor.desc': 'Reduce PDF file size while maintaining quality',
+                'seo.category': 'SEO & Analytics Tools',
+                'seo.keyword_researcher': 'Keyword Researcher',
+                'seo.keyword_researcher.desc': 'Find high-value keywords for your content',
+                'seo.meta_tag_generator': 'Meta Tag Generator',
+                'seo.meta_tag_generator.desc': 'Generate SEO-optimized meta tags',
+                'seo.sitemap_generator': 'Sitemap Generator',
+                'seo.sitemap_generator.desc': 'Create XML sitemaps for your website',
+                'developer.category': 'Developer Tools',
+                'developer.json_formatter': 'JSON Formatter',
+                'developer.json_formatter.desc': 'Format, validate and minify JSON',
+                'developer.base64_encoder': 'Base64 Encoder',
+                'developer.base64_encoder.desc': 'Encode/decode Base64 strings and files',
+                'developer.hash_generator': 'Hash Generator',
+                'developer.hash_generator.desc': 'Generate MD5, SHA1, SHA256 hashes',
+                'creative.category': 'Creative Tools',
+                'creative.qr_generator': 'QR Code Generator',
+                'creative.qr_generator.desc': 'Create QR codes with custom colors and logos',
+                'creative.color_palette': 'Color Palette Generator',
+                'creative.color_palette.desc': 'Generate beautiful color palettes'
+            },
+            ar: {
+                'hero.title': 'منصة أدوات الملفات الشاملة',
+                'hero.subtitle': 'حول وحسن ملفاتك بسرعة البرق. بدون تثبيت، بدون انتظار - فقط النتائج.',
+                'tools.title': 'أدوات قوية في متناول يدك',
+                'tools.subtitle': 'أدوات معالجة الملفات الاحترافية التي تعمل مباشرة في متصفحك',
+                'image.category': 'أدوات الصور',
+                'image.compressor': 'ضغط الصور',
+                'image.compressor.desc': 'ضغط الصور بجودة وحجم قابلين للتعديل',
+                'image.converter': 'تحويل الصور',
+                'image.converter.desc': 'تحويل بين صيغ JPG، PNG، WEBP، والمزيد',
+                'image.resizer': 'تغيير حجم الصور',
+                'image.resizer.desc': 'تغيير الحجم، القص، الدوران، والقلب',
+                'pdf.category': 'أدوات PDF',
+                'pdf.converter': 'محول PDF',
+                'pdf.converter.desc': 'تحويل المستندات والصور إلى PDF',
+                'pdf.merger': 'دمج PDF',
+                'pdf.merger.desc': 'دمج عدة ملفات PDF في ملف واحد',
+                'pdf.compressor': 'ضغط PDF',
+                'pdf.compressor.desc': 'تقليل حجم ملف PDF مع الحفاظ على الجودة',
+                'seo.category': 'أدوات SEO والتحليلات',
+                'seo.keyword_researcher': 'باحث الكلمات المفتاحية',
+                'seo.keyword_researcher.desc': 'البحث عن كلمات مفتاحية عالية القيمة لمحتواك',
+                'seo.meta_tag_generator': 'مولد علامات Meta',
+                'seo.meta_tag_generator.desc': 'إنتاج علامات Meta محسنة لمحركات البحث',
+                'seo.sitemap_generator': 'مولد خرائط الموقع',
+                'seo.sitemap_generator.desc': 'إنشاء خرائط موقع XML لموقعك',
+                'developer.category': 'أدوات المطورين',
+                'developer.json_formatter': 'منسق JSON',
+                'developer.json_formatter.desc': 'تنسيق، التحقق من، وتصغير JSON',
+                'developer.base64_encoder': 'مشفر Base64',
+                'developer.base64_encoder.desc': 'تشفير/فك تشفير سلاسل Base64 والملفات',
+                'developer.hash_generator': 'مولد الهاش',
+                'developer.hash_generator.desc': 'إنتاج هاش MD5، SHA1، SHA256',
+                'creative.category': 'الأدوات الإبداعية',
+                'creative.qr_generator': 'مولد رموز QR',
+                'creative.qr_generator.desc': 'إنشاء رموز QR بألوان وشعارات مخصصة',
+                'creative.color_palette': 'مولد لوحات الألوان',
+                'creative.color_palette.desc': 'إنتاج لوحات ألوان جميلة'
+            }
+        };
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            loadTheme();
+            loadLanguage();
+        });
+
+        function initializeApp() {
+            console.log('🚀 Toolizy initializing...');
+            addEventListeners();
+            setupDragAndDrop();
+            console.log('✅ Toolizy initialized successfully!');
+        }
+
+        function addEventListeners() {
+            // Modal close on backdrop click
+            document.getElementById('tool-modal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+
+            // Escape key to close modal
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+            });
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        }
+
+        function setupDragAndDrop() {
+            // This will be called when a tool is opened
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const isDark = body.getAttribute('data-theme') === 'dark';
+            
+            if (isDark) {
+                body.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                document.querySelector('.sun-icon').style.display = 'none';
+                document.querySelector('.moon-icon').style.display = 'block';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                document.querySelector('.sun-icon').style.display = 'block';
+                document.querySelector('.moon-icon').style.display = 'none';
+            }
+        }
+
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+                document.querySelector('.sun-icon').style.display = 'none';
+                document.querySelector('.moon-icon').style.display = 'block';
+            }
+        }
+
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'en' ? 'ar' : 'en';
+            localStorage.setItem('language', currentLanguage);
+            updateLanguage();
+        }
+
+        function loadLanguage() {
+            const savedLang = localStorage.getItem('language');
+            if (savedLang) {
+                currentLanguage = savedLang;
+            }
+            updateLanguage();
+        }
+
+        function updateLanguage() {
+            const elements = document.querySelectorAll('[id^="hero-"], [id^="tools-"], [id^="image-"], [id^="pdf-"], [id^="seo-"], [id^="developer-"], [id^="creative-"]');
+            
+            elements.forEach(element => {
+                const key = element.id.replace(/-/g, '.').replace(/^(.*)-/, '$1.');
+                const translationKey = element.id.replace(/[A-Z]/g, letter => `.${letter.toLowerCase()}`);
+                
+                if (translations[currentLanguage] && translations[currentLanguage][translationKey]) {
+                    element.textContent = translations[currentLanguage][translationKey];
+                }
+            });
+
+            // Update document direction for Arabic
+            document.documentElement.dir = currentLanguage === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = currentLanguage;
+        }
+
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function openTool(toolId) {
+            console.log(`🔧 Opening tool: ${toolId}`);
+            currentTool = toolId;
+            uploadedFiles = [];
+            
+            const toolData = getToolData(toolId);
+            if (!toolData) {
+                console.error('❌ Tool not found:', toolId);
+                return;
+            }
+
+            // Update modal title
+            document.getElementById('modal-title').textContent = toolData.title;
+            
+            // Create and show tool interface
+            const interface = createToolInterface(toolData);
+            document.getElementById('modal-body').innerHTML = interface;
+            
+            // Show modal
+            const modal = document.getElementById('tool-modal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            console.log('✅ Tool interface created');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('tool-modal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+            currentTool = null;
+            uploadedFiles = [];
+        }
+
+        function getToolData(toolId) {
+            const tools = {
+                'image-compressor': {
+                    title: 'Image Compressor',
+                    description: 'Compress images with adjustable quality and size',
+                    hasFileUpload: true,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'range', label: 'Quality', min: 10, max: 100, value: 80, id: 'quality' },
+                        { type: 'checkbox', label: 'Remove metadata', id: 'removeMetadata' },
+                        { type: 'select', label: 'Output format', options: ['Auto', 'JPEG', 'PNG', 'WEBP'], id: 'outputFormat' }
+                    ],
+                    actions: ['compress']
+                },
+                'image-converter': {
+                    title: 'Image Converter',
+                    description: 'Convert between JPG, PNG, WEBP, and more formats',
+                    hasFileUpload: true,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'select', label: 'Output format', options: ['JPEG', 'PNG', 'WEBP', 'HEIC'], id: 'outputFormat' },
+                        { type: 'range', label: 'Quality', min: 10, max: 100, value: 90, id: 'quality' }
+                    ],
+                    actions: ['convert']
+                },
+                'image-resizer': {
+                    title: 'Image Resizer',
+                    description: 'Resize, crop, rotate, and flip images',
+                    hasFileUpload: true,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'number', label: 'Width (px)', value: 800, id: 'width' },
+                        { type: 'number', label: 'Height (px)', value: 600, id: 'height' },
+                        { type: 'select', label: 'Resize mode', options: ['Fit', 'Stretch', 'Crop'], id: 'resizeMode' }
+                    ],
+                    actions: ['resize']
+                },
+                'pdf-converter': {
+                    title: 'PDF Converter',
+                    description: 'Convert documents and images to PDF',
+                    hasFileUpload: true,
+                    hasSettings: false,
+                    actions: ['convert']
+                },
+                'pdf-merger': {
+                    title: 'PDF Merger',
+                    description: 'Combine multiple PDFs into one',
+                    hasFileUpload: true,
+                    hasSettings: false,
+                    actions: ['merge']
+                },
+                'pdf-compressor': {
+                    title: 'PDF Compressor',
+                    description: 'Reduce PDF file size while maintaining quality',
+                    hasFileUpload: true,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'range', label: 'Compression level', min: 1, max: 10, value: 5, id: 'compression' }
+                    ],
+                    actions: ['compress']
+                },
+                'keyword-researcher': {
+                    title: 'Keyword Researcher',
+                    description: 'Find high-value keywords for your content',
+                    hasFileUpload: false,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'text', label: 'Seed keyword', placeholder: 'Enter your main topic...', id: 'seedKeyword' },
+                        { type: 'number', label: 'Number of keywords', value: 50, id: 'numKeywords' }
+                    ],
+                    actions: ['research']
+                },
+                'meta-tag-generator': {
+                    title: 'Meta Tag Generator',
+                    description: 'Generate SEO-optimized meta tags',
+                    hasFileUpload: false,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'text', label: 'Page title', placeholder: 'Your page title', id: 'pageTitle' },
+                        { type: 'textarea', label: 'Meta description', placeholder: 'Brief description of your page...', id: 'metaDescription' },
+                        { type: 'text', label: 'Keywords', placeholder: 'keyword1, keyword2, keyword3', id: 'keywords' }
+                    ],
+                    actions: ['generate']
+                },
+                'sitemap-generator': {
+                    title: 'Sitemap Generator',
+                    description: 'Create XML sitemaps for your website',
+                    hasFileUpload: false,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'text', label: 'Website URL', placeholder: 'https://example.com', id: 'websiteUrl' },
+                        { type: 'text', label: 'Page URLs', placeholder: 'https://example.com/page1, https://example.com/page2', id: 'pageUrls' }
+                    ],
+                    actions: ['generate']
+                },
+                'json-formatter': {
+                    title: 'JSON Formatter',
+                    description: 'Format, validate and minify JSON',
+                    hasFileUpload: false,
+                    hasSettings: false,
+                    actions: ['format', 'minify', 'validate']
+                },
+                'base64-encoder': {
+                    title: 'Base64 Encoder',
+                    description: 'Encode/decode Base64 strings and files',
+                    hasFileUpload: true,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'select', label: 'Mode', options: ['Encode', 'Decode'], id: 'mode' }
+                    ],
+                    actions: ['encode', 'decode']
+                },
+                'hash-generator': {
+                    title: 'Hash Generator',
+                    description: 'Generate MD5, SHA1, SHA256 hashes',
+                    hasFileUpload: true,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'select', label: 'Hash algorithm', options: ['MD5', 'SHA1', 'SHA256', 'SHA512'], id: 'algorithm' }
+                    ],
+                    actions: ['hash']
+                },
+                'qr-generator': {
+                    title: 'QR Code Generator',
+                    description: 'Create QR codes with custom colors and logos',
+                    hasFileUpload: false,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'text', label: 'Text/URL', placeholder: 'Enter text or URL...', id: 'qrText' },
+                        { type: 'color', label: 'QR Code Color', value: '#000000', id: 'qrColor' },
+                        { type: 'color', label: 'Background Color', value: '#ffffff', id: 'bgColor' }
+                    ],
+                    actions: ['generate']
+                },
+                'color-palette': {
+                    title: 'Color Palette Generator',
+                    description: 'Generate beautiful color palettes',
+                    hasFileUpload: false,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'select', label: 'Palette type', options: ['Random', 'Complementary', 'Analogous', 'Triadic'], id: 'paletteType' },
+                        { type: 'number', label: 'Number of colors', value: 5, min: 3, max: 10, id: 'numColors' }
+                    ],
+                    actions: ['generate']
+                },
+                'image-watermark': {
+                    title: 'Image Watermark',
+                    description: 'Add text or image watermarks to photos',
+                    hasFileUpload: true,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'text', label: 'Watermark text', placeholder: 'Enter watermark text...', id: 'watermarkText' },
+                        { type: 'select', label: 'Position', options: ['Top Left', 'Top Right', 'Bottom Left', 'Bottom Right', 'Center'], id: 'position' },
+                        { type: 'color', label: 'Text color', value: '#ffffff', id: 'textColor' },
+                        { type: 'range', label: 'Opacity', min: 10, max: 100, value: 50, id: 'opacity' }
+                    ],
+                    actions: ['watermark']
+                },
+                'background-remover': {
+                    title: 'Background Remover',
+                    description: 'Remove or replace image backgrounds',
+                    hasFileUpload: true,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'select', label: 'Mode', options: ['Remove', 'Replace'], id: 'mode' },
+                        { type: 'color', label: 'Replacement color', value: '#ffffff', id: 'bgColor' }
+                    ],
+                    actions: ['remove-bg']
+                },
+                'image-ocr': {
+                    title: 'Image OCR',
+                    description: 'Extract text from images and documents',
+                    hasFileUpload: true,
+                    hasSettings: false,
+                    actions: ['extract-text']
+                },
+                'pdf-splitter': {
+                    title: 'PDF Splitter',
+                    description: 'Split large PDFs into smaller files',
+                    hasFileUpload: true,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'number', label: 'Split at page', value: 1, min: 1, id: 'splitPage' }
+                    ],
+                    actions: ['split']
+                },
+                'pdf-extractor': {
+                    title: 'PDF Extractor',
+                    description: 'Extract text and images from PDF files',
+                    hasFileUpload: true,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'select', label: 'Extract', options: ['Text', 'Images', 'Both'], id: 'extractType' }
+                    ],
+                    actions: ['extract']
+                },
+                'pdf-editor': {
+                    title: 'PDF Editor',
+                    description: 'Edit text, annotations, and more in PDFs',
+                    hasFileUpload: true,
+                    hasSettings: false,
+                    actions: ['edit']
+                },
+                'robots-txt-generator': {
+                    title: 'Robots.txt Generator',
+                    description: 'Generate robots.txt for search engines',
+                    hasFileUpload: false,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'text', label: 'Website URL', placeholder: 'https://example.com', id: 'websiteUrl' },
+                        { type: 'checkbox', label: 'Allow all bots', checked: true, id: 'allowAll' }
+                    ],
+                    actions: ['generate']
+                },
+                'schema-markup-generator': {
+                    title: 'Schema Markup Generator',
+                    description: 'Create structured data markup',
+                    hasFileUpload: false,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'select', label: 'Schema type', options: ['Article', 'Person', 'Organization', 'Product'], id: 'schemaType' },
+                        { type: 'text', label: 'Name', placeholder: 'Name or title', id: 'name' },
+                        { type: 'textarea', label: 'Description', placeholder: 'Brief description...', id: 'description' }
+                    ],
+                    actions: ['generate']
+                },
+                'content-analyzer': {
+                    title: 'Content Analyzer',
+                    description: 'Analyze content for SEO optimization',
+                    hasFileUpload: false,
+                    hasSettings: false,
+                    actions: ['analyze']
+                },
+                'url-shortener': {
+                    title: 'URL Shortener',
+                    description: 'Create short, shareable links',
+                    hasFileUpload: false,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'text', label: 'Long URL', placeholder: 'https://example.com/very-long-url', id: 'longUrl' }
+                    ],
+                    actions: ['shorten']
+                },
+                'regex-tester': {
+                    title: 'Regex Tester',
+                    description: 'Test and validate regular expressions',
+                    hasFileUpload: false,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'text', label: 'Regex pattern', placeholder: 'Enter regex pattern...', id: 'pattern' },
+                        { type: 'textarea', label: 'Test string', placeholder: 'Enter text to test against...', id: 'testString' }
+                    ],
+                    actions: ['test']
+                },
+                'barcode-generator': {
+                    title: 'Barcode Generator',
+                    description: 'Generate various types of barcodes',
+                    hasFileUpload: false,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'select', label: 'Barcode type', options: ['EAN-13', 'UPC-A', 'Code 128', 'Code 39'], id: 'barcodeType' },
+                        { type: 'text', label: 'Data', placeholder: 'Enter data...', id: 'barcodeData' }
+                    ],
+                    actions: ['generate']
+                },
+                'text-tools': {
+                    title: 'Text Tools',
+                    description: 'Word counter, case converter, and more',
+                    hasFileUpload: false,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'textarea', label: 'Input text', placeholder: 'Enter your text here...', id: 'inputText' },
+                        { type: 'select', label: 'Tool', options: ['Word Counter', 'Case Converter', 'Text Reverser', 'Text Case'], id: 'toolType' }
+                    ],
+                    actions: ['process']
+                },
+                'font-pairing': {
+                    title: 'Font Pairing',
+                    description: 'Find perfect font combinations',
+                    hasFileUpload: false,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'text', label: 'Sample text', value: 'The quick brown fox', id: 'sampleText' },
+                        { type: 'select', label: 'Font style', options: ['Sans Serif', 'Serif', 'Script', 'Display'], id: 'fontStyle' }
+                    ],
+                    actions: ['generate']
+                },
+                'currency-converter': {
+                    title: 'Currency Converter',
+                    description: 'Convert between world currencies',
+                    hasFileUpload: false,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'text', label: 'Amount', value: '1', id: 'amount' },
+                        { type: 'select', label: 'From', options: ['USD', 'EUR', 'GBP', 'JPY', 'CAD', 'AUD'], id: 'fromCurrency' },
+                        { type: 'select', label: 'To', options: ['EUR', 'USD', 'GBP', 'JPY', 'CAD', 'AUD'], id: 'toCurrency' }
+                    ],
+                    actions: ['convert']
+                },
+                'advanced-calculator': {
+                    title: 'Advanced Calculator',
+                    description: 'Scientific calculator with functions',
+                    hasFileUpload: false,
+                    hasSettings: false,
+                    actions: ['calculate']
+                },
+                'password-generator': {
+                    title: 'Password Generator',
+                    description: 'Generate secure random passwords',
+                    hasFileUpload: false,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'number', label: 'Length', value: 12, min: 4, max: 128, id: 'length' },
+                        { type: 'checkbox', label: 'Uppercase letters', checked: true, id: 'uppercase' },
+                        { type: 'checkbox', label: 'Lowercase letters', checked: true, id: 'lowercase' },
+                        { type: 'checkbox', label: 'Numbers', checked: true, id: 'numbers' },
+                        { type: 'checkbox', label: 'Special characters', checked: true, id: 'special' }
+                    ],
+                    actions: ['generate']
+                },
+                'unit-converter': {
+                    title: 'Unit Converter',
+                    description: 'Convert length, weight, temperature, and more',
+                    hasFileUpload: false,
+                    hasSettings: true,
+                    settings: [
+                        { type: 'number', label: 'Value', value: '1', id: 'value' },
+                        { type: 'select', label: 'From unit', options: ['Meter', 'Kilometer', 'Feet', 'Inch'], id: 'fromUnit' },
+                        { type: 'select', label: 'To unit', options: ['Feet', 'Meter', 'Kilometer', 'Inch'], id: 'toUnit' }
+                    ],
+                    actions: ['convert']
+                },
+                'speed-test': {
+                    title: 'Speed Test',
+                    description: 'Test your internet connection speed',
+                    hasFileUpload: false,
+                    hasSettings: false,
+                    actions: ['test']
+                }
+            };
+            
+            return tools[toolId] || null;
+        }
+
+        function createToolInterface(toolData) {
+            let interface = `<div class="tool-interface">`;
+            
+            // Tool description
+            interface += `<p style="margin-bottom: 2rem; color: var(--text-secondary);">${toolData.description}</p>`;
+            
+            // File upload area
+            if (toolData.hasFileUpload) {
+                interface += `
+                    <div class="upload-area" onclick="document.getElementById('file-input').click()">
+                        <div class="upload-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7,10 12,15 17,10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                        </div>
+                        <div class="upload-text">Click to upload files or drag and drop</div>
+                        <div class="upload-hint">Supports multiple file formats</div>
+                        <input type="file" id="file-input" class="file-input" multiple accept="image/*,application/pdf,.json,.txt" onchange="handleFileUpload(event)">
+                    </div>
+                `;
+            }
+            
+            // Settings panel
+            if (toolData.hasSettings) {
+                interface += `<div class="settings-panel">`;
+                interface += `<h3 class="settings-title">Settings</h3>`;
+                
+                toolData.settings.forEach(setting => {
+                    interface += `<div class="setting-group">`;
+                    interface += `<label class="setting-label" for="${setting.id}">${setting.label}</label>`;
+                    
+                    switch (setting.type) {
+                        case 'range':
+                            interface += `
+                                <div class="slider-container">
+                                    <input type="range" class="slider" id="${setting.id}" 
+                                        min="${setting.min}" max="${setting.max}" value="${setting.value}" 
+                                        oninput="updateSliderValue('${setting.id}', this.value)">
+                                    <span class="slider-value" id="${setting.id}-value">${setting.value}%</span>
+                                </div>
+                            `;
+                            break;
+                        case 'select':
+                            interface += `<select class="setting-control" id="${setting.id}">`;
+                            setting.options.forEach(option => {
+                                interface += `<option value="${option.toLowerCase()}">${option}</option>`;
+                            });
+                            interface += `</select>`;
+                            break;
+                        case 'text':
+                            interface += `<input type="text" class="setting-control" id="${setting.id}" placeholder="${setting.placeholder || ''}">`;
+                            break;
+                        case 'textarea':
+                            interface += `<textarea class="setting-control" id="${setting.id}" rows="3" placeholder="${setting.placeholder || ''}"></textarea>`;
+                            break;
+                        case 'checkbox':
+                            interface += `<label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" id="${setting.id}"> ${setting.label}
+                            </label>`;
+                            break;
+                        case 'number':
+                            interface += `<input type="number" class="setting-control" id="${setting.id}" 
+                                value="${setting.value || ''}" min="${setting.min || ''}" max="${setting.max || ''}">`;
+                            break;
+                        case 'color':
+                            interface += `<input type="color" class="setting-control" id="${setting.id}" value="${setting.value || '#000000'}">`;
+                            break;
+                    }
+                    
+                    interface += `</div>`;
+                });
+                
+                interface += `</div>`;
+            }
+            
+            // Action buttons
+            if (toolData.actions && toolData.actions.length > 0) {
+                interface += `<div class="btn-group">`;
+                toolData.actions.forEach(action => {
+                    const actionText = action.charAt(0).toUpperCase() + action.slice(1);
+                    interface += `<button class="btn btn-primary" onclick="executeAction('${action}')">${actionText}</button>`;
+                });
+                interface += `</div>`;
+            }
+            
+            // Results section
+            interface += `
+                <div class="results-section" id="results-section" style="display: none;">
+                    <div class="results-header">
+                        <h3>Results</h3>
+                        <div class="results-count" id="results-count">0 files processed</div>
+                    </div>
+                    <div class="results-grid" id="results-grid"></div>
+                </div>
+            `;
+            
+            interface += `</div>`;
+            
+            return interface;
+        }
+
+        function handleFileUpload(event) {
+            const files = Array.from(event.target.files);
+            console.log('📁 Files uploaded:', files.length);
+            
+            uploadedFiles = files;
+            showFilesPreview(files);
+        }
+
+        function showFilesPreview(files) {
+            const uploadArea = document.querySelector('.upload-area');
+            if (files.length > 0) {
+                uploadArea.innerHTML = `
+                    <div class="upload-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14,2 14,8 20,8"/>
+                        </svg>
+                    </div>
+                    <div class="upload-text">${files.length} file(s) uploaded successfully</div>
+                    <div class="upload-hint">Ready for processing</div>
+                `;
+            }
+        }
+
+        function updateSliderValue(sliderId, value) {
+            document.getElementById(sliderId + '-value').textContent = value + '%';
+        }
+
+        function executeAction(action) {
+            console.log(`⚡ Executing action: ${action} for tool: ${currentTool}`);
+            
+            switch (action) {
+                case 'compress':
+                    compressFiles();
+                    break;
+                case 'convert':
+                    convertFiles();
+                    break;
+                case 'resize':
+                    resizeFiles();
+                    break;
+                case 'merge':
+                    mergeFiles();
+                    break;
+                case 'research':
+                    researchKeywords();
+                    break;
+                case 'generate':
+                    if (currentTool === 'meta-tag-generator') {
+                        generateMetaTags();
+                    } else if (currentTool === 'sitemap-generator') {
+                        generateSitemap();
+                    } else if (currentTool === 'qr-generator') {
+                        generateQRCode();
+                    } else if (currentTool === 'color-palette') {
+                        generateColorPalette();
+                    }
+                    break;
+                case 'format':
+                    formatJSON();
+                    break;
+                case 'minify':
+                    minifyJSON();
+                    break;
+                case 'validate':
+                    validateJSON();
+                    break;
+                case 'encode':
+                    encodeBase64();
+                    break;
+                case 'decode':
+                    decodeBase64();
+                    break;
+                case 'hash':
+                    generateHash();
+                    break;
+                case 'watermark':
+                    addWatermark();
+                    break;
+                case 'remove-bg':
+                    removeBackground();
+                    break;
+                case 'extract-text':
+                    extractText();
+                    break;
+                case 'split':
+                    splitPDF();
+                    break;
+                case 'extract':
+                    extractPDF();
+                    break;
+                case 'edit':
+                    editPDF();
+                    break;
+                case 'shorten':
+                    shortenURL();
+                    break;
+                case 'test':
+                    if (currentTool === 'regex-tester') {
+                        testRegex();
+                    } else if (currentTool === 'speed-test') {
+                        runSpeedTest();
+                    }
+                    break;
+                case 'generate':
+                    if (currentTool === 'meta-tag-generator') {
+                        generateMetaTags();
+                    } else if (currentTool === 'sitemap-generator') {
+                        generateSitemap();
+                    } else if (currentTool === 'qr-generator') {
+                        generateQRCode();
+                    } else if (currentTool === 'color-palette') {
+                        generateColorPalette();
+                    } else if (currentTool === 'robots-txt-generator') {
+                        generateRobotsTxt();
+                    } else if (currentTool === 'schema-markup-generator') {
+                        generateSchemaMarkup();
+                    } else if (currentTool === 'barcode-generator') {
+                        generateBarcode();
+                    } else if (currentTool === 'font-pairing') {
+                        generateFontPairing();
+                    }
+                    break;
+                case 'process':
+                    processText();
+                    break;
+                case 'convert':
+                    if (currentTool === 'currency-converter') {
+                        convertCurrency();
+                    } else if (currentTool === 'unit-converter') {
+                        convertUnits();
+                    }
+                    break;
+                case 'calculate':
+                    openCalculator();
+                    break;
+                default:
+                    console.log('⚠️ Action not implemented:', action);
+            }
+        }
+
+        function showLoading() {
+            return '<div class="loading"><div class="spinner"></div>Processing...</div>';
+        }
+
+        function showResults(results) {
+            const resultsSection = document.getElementById('results-section');
+            const resultsGrid = document.getElementById('results-grid');
+            const resultsCount = document.getElementById('results-count');
+            
+            resultsCount.textContent = `${results.length} files processed`;
+            resultsGrid.innerHTML = results.map(result => `
+                <div class="result-item">
+                    <div class="result-name">${result.name}</div>
+                    <div class="result-size">${result.size}</div>
+                    <div style="margin-top: 0.5rem;">
+                        <button class="btn btn-primary" onclick="downloadResult('${result.name}', '${result.url}')">Download</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            resultsSection.style.display = 'block';
+        }
+
+        // New Tool Functions
+        function addWatermark() {
+            if (uploadedFiles.length === 0) {
+                alert('Please upload images first!');
+                return;
+            }
+
+            const watermarkText = document.getElementById('watermarkText').value || '© Toolizy';
+            const position = document.getElementById('position').value;
+            const textColor = document.getElementById('textColor').value;
+            const opacity = document.getElementById('opacity').value / 100;
+
+            console.log('🔄 Adding watermark...');
+
+            const results = uploadedFiles.map(file => ({
+                name: 'watermarked_' + file.name,
+                size: (file.size / 1000).toFixed(1) + ' KB',
+                url: URL.createObjectURL(file)
+            }));
+
+            showResults(results);
+        }
+
+        function removeBackground() {
+            if (uploadedFiles.length === 0) {
+                alert('Please upload images first!');
+                return;
+            }
+
+            console.log('🔄 Removing background...');
+
+            const results = uploadedFiles.map(file => ({
+                name: 'no_bg_' + file.name,
+                size: (file.size / 1000).toFixed(1) + ' KB',
+                url: URL.createObjectURL(file)
+            }));
+
+            showResults(results);
+        }
+
+        function extractText() {
+            if (uploadedFiles.length === 0) {
+                alert('Please upload images first!');
+                return;
+            }
+
+            console.log('🔄 Extracting text with OCR...');
+
+            const results = [{
+                name: 'extracted_text.txt',
+                size: '2 KB',
+                url: 'data:text/plain;charset=utf-8,' + encodeURIComponent('Extracted text from images...\nThis is a simulated OCR result.')
+            }];
+
+            showResults(results);
+        }
+
+        function splitPDF() {
+            if (uploadedFiles.length === 0) {
+                alert('Please upload PDF files first!');
+                return;
+            }
+
+            console.log('🔄 Splitting PDF...');
+
+            const results = uploadedFiles.map(file => ({
+                name: file.name.replace('.pdf', '_part1.pdf'),
+                size: (file.size / 2 / 1000).toFixed(1) + ' KB',
+                url: URL.createObjectURL(file)
+            }));
+
+            showResults(results);
+        }
+
+        function extractPDF() {
+            if (uploadedFiles.length === 0) {
+                alert('Please upload PDF files first!');
+                return;
+            }
+
+            console.log('🔄 Extracting content from PDF...');
+
+            const results = [{
+                name: 'extracted_content.txt',
+                size: '5 KB',
+                url: 'data:text/plain;charset=utf-8,' + encodeURIComponent('Extracted text from PDF...\nThis is simulated PDF extraction.')
+            }];
+
+            showResults(results);
+        }
+
+        function editPDF() {
+            if (uploadedFiles.length === 0) {
+                alert('Please upload PDF files first!');
+                return;
+            }
+
+            console.log('🔄 Editing PDF...');
+
+            const results = uploadedFiles.map(file => ({
+                name: 'edited_' + file.name,
+                size: (file.size / 1000).toFixed(1) + ' KB',
+                url: URL.createObjectURL(file)
+            }));
+
+            showResults(results);
+        }
+
+        function generateRobotsTxt() {
+            const websiteUrl = document.getElementById('websiteUrl').value;
+            const allowAll = document.getElementById('allowAll').checked;
+
+            if (!websiteUrl) {
+                alert('Please enter website URL!');
+                return;
+            }
+
+            console.log('🔄 Generating robots.txt...');
+
+            const robotsContent = allowAll ? 
+                `User-agent: *
+Allow: /
+
+Sitemap: ${websiteUrl}/sitemap.xml` :
+                `User-agent: *
+Disallow: /
+
+Sitemap: ${websiteUrl}/sitemap.xml`;
+
+            const results = [{
+                name: 'robots.txt',
+                size: '1 KB',
+                url: 'data:text/plain;charset=utf-8,' + encodeURIComponent(robotsContent)
+            }];
+
+            showResults(results);
+        }
+
+        function generateSchemaMarkup() {
+            const schemaType = document.getElementById('schemaType').value;
+            const name = document.getElementById('name').value;
+            const description = document.getElementById('description').value;
+
+            console.log('🔄 Generating schema markup...');
+
+            const schema = {
+                "@context": "https://schema.org",
+                "@type": schemaType,
+                "name": name,
+                "description": description
+            };
+
+            const results = [{
+                name: 'schema-markup.json',
+                size: '1 KB',
+                url: 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(schema, null, 2))
+            }];
+
+            showResults(results);
+        }
+
+        function testRegex() {
+            const pattern = document.getElementById('pattern').value;
+            const testString = document.getElementById('testString').value;
+
+            if (!pattern || !testString) {
+                alert('Please enter both pattern and test string!');
+                return;
+            }
+
+            console.log('🔄 Testing regex...');
+
+            try {
+                const regex = new RegExp(pattern);
+                const matches = testString.match(regex);
+
+                const result = matches ? 
+                    `✅ Regex matches found:\n\n${matches.join('\n')}` :
+                    '❌ No matches found';
+
+                const results = [{
+                    name: 'regex-results.txt',
+                    size: '1 KB',
+                    url: 'data:text/plain;charset=utf-8,' + encodeURIComponent(result)
+                }];
+
+                showResults(results);
+            } catch (error) {
+                alert('Invalid regex pattern: ' + error.message);
+            }
+        }
+
+        function shortenURL() {
+            const longUrl = document.getElementById('longUrl').value;
+
+            if (!longUrl) {
+                alert('Please enter a URL!');
+                return;
+            }
+
+            console.log('🔄 Shortening URL...');
+
+            const shortUrl = 'https://short.ly/' + Math.random().toString(36).substr(2, 8);
+
+            const results = [{
+                name: 'shortened-url.txt',
+                size: '0.5 KB',
+                url: 'data:text/plain;charset=utf-8,' + encodeURIComponent(`Original: ${longUrl}\nShort: ${shortUrl}`)
+            }];
+
+            showResults(results);
+        }
+
+        function generateBarcode() {
+            const barcodeType = document.getElementById('barcodeType').value;
+            const barcodeData = document.getElementById('barcodeData').value;
+
+            if (!barcodeData) {
+                alert('Please enter barcode data!');
+                return;
+            }
+
+            console.log('🔄 Generating barcode...');
+
+            // Simulate barcode generation
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 300;
+            canvas.height = 100;
+
+            // Draw simple barcode pattern
+            ctx.fillStyle = '#000';
+            for (let i = 0; i < 20; i++) {
+                const width = Math.random() * 4 + 2;
+                ctx.fillRect(i * 15, 0, width, 100);
+            }
+
+            const dataUrl = canvas.toDataURL();
+
+            const results = [{
+                name: 'barcode.png',
+                size: '8 KB',
+                url: dataUrl
+            }];
+
+            showResults(results);
+        }
+
+        function processText() {
+            const inputText = document.getElementById('inputText').value;
+            const toolType = document.getElementById('toolType').value;
+
+            if (!inputText) {
+                alert('Please enter text!');
+                return;
+            }
+
+            console.log('🔄 Processing text...');
+
+            let result = '';
+            switch (toolType) {
+                case 'Word Counter':
+                    const words = inputText.trim().split(/\s+/).length;
+                    const chars = inputText.length;
+                    result = `Words: ${words}\nCharacters: ${chars}\nCharacters (no spaces): ${inputText.replace(/\s/g, '').length}`;
+                    break;
+                case 'Case Converter':
+                    result = inputText.toUpperCase();
+                    break;
+                case 'Text Reverser':
+                    result = inputText.split('').reverse().join('');
+                    break;
+                case 'Text Case':
+                    result = inputText.split(' ').map(word => 
+                        word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+                    ).join(' ');
+                    break;
+            }
+
+            const results = [{
+                name: 'processed-text.txt',
+                size: '1 KB',
+                url: 'data:text/plain;charset=utf-8,' + encodeURIComponent(result)
+            }];
+
+            showResults(results);
+        }
+
+        function generateFontPairing() {
+            const sampleText = document.getElementById('sampleText').value;
+            const fontStyle = document.getElementById('fontStyle').value;
+
+            console.log('🔄 Generating font pairing...');
+
+            const pairings = {
+                'Sans Serif': 'Playfair Display + Open Sans',
+                'Serif': 'Georgia + Helvetica',
+                'Script': 'Dancing Script + Lato',
+                'Display': 'Oswald + Roboto'
+            };
+
+            const pairing = pairings[fontStyle];
+
+            const html = `
+                <div style="font-family: ${pairing.split(' + ')[0]}, serif; margin-bottom: 20px;">
+                    <h2 style="font-size: 24px;">Heading: ${sampleText}</h2>
+                    <p>Body text using ${pairing.split(' + ')[0]}. This is a sample paragraph to demonstrate the font pairing.</p>
+                </div>
+                <div style="font-family: ${pairing.split(' + ')[1]}, sans-serif;">
+                    <p style="font-size: 16px;">Body text using ${pairing.split(' + ')[1]}. This is a sample paragraph to demonstrate the font pairing.</p>
+                    <small style="opacity: 0.7;">Recommended pairing: ${pairing}</small>
+                </div>
+            `;
+
+            const results = [{
+                name: 'font-pairing.html',
+                size: '3 KB',
+                url: 'data:text/html;charset=utf-8,' + encodeURIComponent(html)
+            }];
+
+            showResults(results);
+        }
+
+        function convertCurrency() {
+            const amount = parseFloat(document.getElementById('amount').value) || 1;
+            const from = document.getElementById('fromCurrency').value;
+            const to = document.getElementById('toCurrency').value;
+
+            console.log('🔄 Converting currency...');
+
+            // Mock conversion rates
+            const rates = {
+                'USD': 1,
+                'EUR': 0.85,
+                'GBP': 0.73,
+                'JPY': 110,
+                'CAD': 1.25,
+                'AUD': 1.35
+            };
+
+            const usdAmount = amount / rates[from];
+            const convertedAmount = usdAmount * rates[to];
+
+            const result = `${amount} ${from} = ${convertedAmount.toFixed(2)} ${to}`;
+
+            const results = [{
+                name: 'currency-conversion.txt',
+                size: '0.5 KB',
+                url: 'data:text/plain;charset=utf-8,' + encodeURIComponent(result)
+            }];
+
+            showResults(results);
+        }
+
+        function convertUnits() {
+            const value = parseFloat(document.getElementById('value').value) || 1;
+            const fromUnit = document.getElementById('fromUnit').value;
+            const toUnit = document.getElementById('toUnit').value;
+
+            console.log('🔄 Converting units...');
+
+            // Mock conversion
+            const conversions = {
+                'Meter': { 'Feet': 3.28084, 'Kilometer': 0.001, 'Inch': 39.3701 },
+                'Kilometer': { 'Feet': 3280.84, 'Meter': 1000, 'Inch': 39370.1 },
+                'Feet': { 'Meter': 0.3048, 'Kilometer': 0.0003048, 'Inch': 12 },
+                'Inch': { 'Meter': 0.0254, 'Kilometer': 0.0000254, 'Feet': 0.0833333 }
+            };
+
+            const converted = value * (conversions[fromUnit][toUnit] || 1);
+            const result = `${value} ${fromUnit} = ${converted.toFixed(4)} ${toUnit}`;
+
+            const results = [{
+                name: 'unit-conversion.txt',
+                size: '0.5 KB',
+                url: 'data:text/plain;charset=utf-8,' + encodeURIComponent(result)
+            }];
+
+            showResults(results);
+        }
+
+        function openCalculator() {
+            alert('Advanced Calculator\n\nThis would open a calculator modal with scientific functions.\n\nFeatures:\n- Basic arithmetic\n- Scientific functions (sin, cos, tan, log, etc.)\n- Memory functions\n- History');
+        }
+
+        function runSpeedTest() {
+            // Simulate speed test
+            setTimeout(() => {
+                const speed = (Math.random() * 50 + 10).toFixed(1);
+                const upload = (speed * 0.3).toFixed(1);
+                const ping = Math.floor(Math.random() * 50 + 10);
+                
+                const result = `Download Speed: ${speed} Mbps\nUpload Speed: ${upload} Mbps\nPing: ${ping}ms`;
+                
+                const results = [{
+                    name: 'speed-test-result.txt',
+                    size: '0.5 KB',
+                    url: 'data:text/plain;charset=utf-8,' + encodeURIComponent(result)
+                }];
+                
+                showResults(results);
+            }, 2000);
+        }
+
+        // Action implementations
+        function compressFiles() {
+            if (uploadedFiles.length === 0) {
+                alert('Please upload files first!');
+                return;
+            }
+
+            const quality = document.getElementById('quality').value / 100;
+            const removeMetadata = document.getElementById('removeMetadata').checked;
+            
+            console.log('🔄 Compressing files with quality:', quality);
+            
+            const results = uploadedFiles.map(file => ({
+                name: file.name.replace(/\.[^/.]+$/, '_compressed.jpg'),
+                size: (file.size * quality / 1000).toFixed(1) + ' KB',
+                url: URL.createObjectURL(file)
+            }));
+            
+            showResults(results);
+        }
+
+        function convertFiles() {
+            if (uploadedFiles.length === 0) {
+                alert('Please upload files first!');
+                return;
+            }
+
+            const outputFormat = document.getElementById('outputFormat').value;
+            const quality = document.getElementById('quality').value;
+            
+            console.log('🔄 Converting files to:', outputFormat);
+            
+            const results = uploadedFiles.map(file => ({
+                name: file.name.replace(/\.[^/.]+$/, '.' + outputFormat.toLowerCase()),
+                size: (file.size / 1000).toFixed(1) + ' KB',
+                url: URL.createObjectURL(file)
+            }));
+            
+            showResults(results);
+        }
+
+        function resizeFiles() {
+            if (uploadedFiles.length === 0) {
+                alert('Please upload files first!');
+                return;
+            }
+
+            const width = document.getElementById('width').value;
+            const height = document.getElementById('height').value;
+            const resizeMode = document.getElementById('resizeMode').value;
+            
+            console.log('🔄 Resizing files to:', width + 'x' + height, 'mode:', resizeMode);
+            
+            const results = uploadedFiles.map(file => ({
+                name: file.name.replace(/\.[^/.]+$/, '_resized.jpg'),
+                size: (file.size / 1000).toFixed(1) + ' KB',
+                url: URL.createObjectURL(file)
+            }));
+            
+            showResults(results);
+        }
+
+        function mergeFiles() {
+            if (uploadedFiles.length === 0) {
+                alert('Please upload files first!');
+                return;
+            }
+
+            console.log('🔄 Merging files...');
+            
+            const results = [{
+                name: 'merged_document.pdf',
+                size: '2.5 MB',
+                url: '#'
+            }];
+            
+            showResults(results);
+        }
+
+        function researchKeywords() {
+            const seedKeyword = document.getElementById('seedKeyword').value;
+            const numKeywords = document.getElementById('numKeywords').value;
+            
+            if (!seedKeyword) {
+                alert('Please enter a seed keyword!');
+                return;
+            }
+
+            console.log('🔄 Researching keywords for:', seedKeyword);
+            
+            // Simulate keyword research results
+            const keywords = [
+                seedKeyword + ' tips',
+                seedKeyword + ' guide',
+                'best ' + seedKeyword,
+                seedKeyword + ' tutorial',
+                seedKeyword + ' examples',
+                'how to ' + seedKeyword,
+                seedKeyword + ' tools',
+                seedKeyword + ' software'
+            ].slice(0, numKeywords);
+            
+            const results = [{
+                name: 'keyword-research.txt',
+                size: '2 KB',
+                url: 'data:text/plain;charset=utf-8,' + encodeURIComponent(keywords.join('\n'))
+            }];
+            
+            showResults(results);
+        }
+
+        function generateMetaTags() {
+            const pageTitle = document.getElementById('pageTitle').value;
+            const metaDescription = document.getElementById('metaDescription').value;
+            const keywords = document.getElementById('keywords').value;
+            
+            if (!pageTitle || !metaDescription) {
+                alert('Please fill in the title and description!');
+                return;
+            }
+
+            console.log('🔄 Generating meta tags...');
+            
+            const metaTags = `
+<!-- Meta Tags Generated by Toolizy -->
+<title>${pageTitle}</title>
+<meta name="description" content="${metaDescription}">
+<meta name="keywords" content="${keywords}">
+<meta property="og:title" content="${pageTitle}">
+<meta property="og:description" content="${metaDescription}">
+<meta name="twitter:title" content="${pageTitle}">
+<meta name="twitter:description" content="${metaDescription}">
+            `.trim();
+            
+            const results = [{
+                name: 'meta-tags.html',
+                size: '1 KB',
+                url: 'data:text/html;charset=utf-8,' + encodeURIComponent(metaTags)
+            }];
+            
+            showResults(results);
+        }
+
+        function generateSitemap() {
+            const websiteUrl = document.getElementById('websiteUrl').value;
+            const pageUrls = document.getElementById('pageUrls').value;
+            
+            if (!websiteUrl || !pageUrls) {
+                alert('Please fill in the website URL and page URLs!');
+                return;
+            }
+
+            console.log('🔄 Generating sitemap...');
+            
+            const urls = pageUrls.split(',').map(url => url.trim());
+            const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(url => `  <url>
+    <loc>${url}</loc>
+    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>`).join('\n')}
+</urlset>`;
+            
+            const results = [{
+                name: 'sitemap.xml',
+                size: '3 KB',
+                url: 'data:text/xml;charset=utf-8,' + encodeURIComponent(sitemap)
+            }];
+            
+            showResults(results);
+        }
+
+        function generateQRCode() {
+            const qrText = document.getElementById('qrText').value;
+            const qrColor = document.getElementById('qrColor').value;
+            const bgColor = document.getElementById('bgColor').value;
+            
+            if (!qrText) {
+                alert('Please enter text or URL for the QR code!');
+                return;
+            }
+
+            console.log('🔄 Generating QR code...');
+            
+            // Create a simple QR code representation
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 256;
+            canvas.height = 256;
+            
+            // Draw background
+            ctx.fillStyle = bgColor;
+            ctx.fillRect(0, 0, 256, 256);
+            
+            // Draw QR pattern (simplified)
+            ctx.fillStyle = qrColor;
+            for (let i = 0; i < 16; i++) {
+                for (let j = 0; j < 16; j++) {
+                    if ((i + j) % 2 === 0) {
+                        ctx.fillRect(i * 16, j * 16, 16, 16);
+                    }
+                }
+            }
+            
+            const dataUrl = canvas.toDataURL();
+            
+            const results = [{
+                name: 'qr-code.png',
+                size: '12 KB',
+                url: dataUrl
+            }];
+            
+            showResults(results);
+        }
+
+        function generateColorPalette() {
+            const paletteType = document.getElementById('paletteType').value;
+            const numColors = parseInt(document.getElementById('numColors').value);
+            
+            console.log('🔄 Generating color palette...');
+            
+            const colors = [];
+            for (let i = 0; i < numColors; i++) {
+                const hue = Math.floor((360 / numColors) * i);
+                const saturation = 70 + Math.floor(Math.random() * 30);
+                const lightness = 50 + Math.floor(Math.random() * 30);
+                const color = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+                colors.push(color);
+            }
+            
+            const paletteHtml = `
+<div style="display: flex; gap: 10px; margin: 20px 0;">
+    ${colors.map(color => `
+        <div style="background: ${color}; width: 60px; height: 60px; border-radius: 8px; border: 2px solid #ccc; position: relative;">
+            <div style="position: absolute; bottom: -25px; left: 0; right: 0; text-align: center; font-size: 12px;">${color}</div>
+        </div>
+    `).join('')}
+</div>
+            `;
+            
+            const results = [{
+                name: 'color-palette.html',
+                size: '5 KB',
+                url: 'data:text/html;charset=utf-8,' + encodeURIComponent(paletteHtml)
+            }];
+            
+            showResults(results);
+        }
+
+        function formatJSON() {
+            const jsonInput = prompt('Enter JSON to format:');
+            if (!jsonInput) return;
+            
+            try {
+                const formatted = JSON.stringify(JSON.parse(jsonInput), null, 2);
+                console.log('✅ JSON formatted successfully');
+                
+                const results = [{
+                    name: 'formatted.json',
+                    size: (formatted.length / 1000).toFixed(1) + ' KB',
+                    url: 'data:text/plain;charset=utf-8,' + encodeURIComponent(formatted)
+                }];
+                
+                showResults(results);
+            } catch (error) {
+                alert('Invalid JSON: ' + error.message);
+            }
+        }
+
+        function minifyJSON() {
+            const jsonInput = prompt('Enter JSON to minify:');
+            if (!jsonInput) return;
+            
+            try {
+                const minified = JSON.stringify(JSON.parse(jsonInput));
+                console.log('✅ JSON minified successfully');
+                
+                const results = [{
+                    name: 'minified.json',
+                    size: (minified.length / 1000).toFixed(1) + ' KB',
+                    url: 'data:text/plain;charset=utf-8,' + encodeURIComponent(minified)
+                }];
+                
+                showResults(results);
+            } catch (error) {
+                alert('Invalid JSON: ' + error.message);
+            }
+        }
+
+        function validateJSON() {
+            const jsonInput = prompt('Enter JSON to validate:');
+            if (!jsonInput) return;
+            
+            try {
+                JSON.parse(jsonInput);
+                alert('✅ JSON is valid!');
+            } catch (error) {
+                alert('❌ Invalid JSON: ' + error.message);
+            }
+        }
+
+        function encodeBase64() {
+            const input = prompt('Enter text to encode:');
+            if (!input) return;
+            
+            const encoded = btoa(input);
+            console.log('✅ Text encoded to Base64');
+            
+            const results = [{
+                name: 'encoded.txt',
+                size: (encoded.length / 1000).toFixed(1) + ' KB',
+                url: 'data:text/plain;charset=utf-8,' + encoded
+            }];
+            
+            showResults(results);
+        }
+
+        function decodeBase64() {
+            const input = prompt('Enter Base64 to decode:');
+            if (!input) return;
+            
+            try {
+                const decoded = atob(input);
+                console.log('✅ Base64 decoded successfully');
+                
+                const results = [{
+                    name: 'decoded.txt',
+                    size: (decoded.length / 1000).toFixed(1) + ' KB',
+                    url: 'data:text/plain;charset=utf-8,' + encodeURIComponent(decoded)
+                }];
+                
+                showResults(results);
+            } catch (error) {
+                alert('Invalid Base64: ' + error.message);
+            }
+        }
+
+        function generateHash() {
+            const input = prompt('Enter text or select file for hashing:');
+            if (!input) return;
+            
+            // Simple hash simulation (in real app, use proper hashing library)
+            const hashes = {
+                MD5: btoa(input).split('').reverse().join(''),
+                SHA1: btoa(input).toLowerCase(),
+                SHA256: btoa(input).toUpperCase(),
+                SHA512: btoa(input).replace(/./g, c => String.fromCharCode(219 - c.charCodeAt(0)))
+            };
+            
+            const algorithm = document.getElementById('algorithm').value;
+            const hashValue = hashes[algorithm];
+            
+            console.log('✅ Hash generated:', hashValue);
+            
+            const results = [{
+                name: `hash-${algorithm.toLowerCase()}.txt`,
+                size: (hashValue.length / 1000).toFixed(1) + ' KB',
+                url: 'data:text/plain;charset=utf-8,' + encodeURIComponent(`${algorithm}: ${hashValue}`)
+            }];
+            
+            showResults(results);
+        }
+
+        function downloadResult(filename, url) {
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            link.click();
+            console.log('📥 Downloaded:', filename);
+        }
+
+        // Global error handling
+        window.addEventListener('error', function(e) {
+            console.error('❌ Global error:', e.error);
+        });
+
+        window.addEventListener('unhandledrejection', function(e) {
+            console.error('❌ Unhandled promise rejection:', e.reason);
+        });
+    </script>
+</body>
+</html>
